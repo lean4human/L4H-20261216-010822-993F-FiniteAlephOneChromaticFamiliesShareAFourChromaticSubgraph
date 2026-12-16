@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-010822-993F-FiniteAlephOneChromaticFamiliesShareAFourChromaticSubgraph",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "07b8f08327569edae5c91c5c55e3a5117560bb41d192c213c70f240667be766d",
+      "source": {
+        "revision": "dbd2eff4f36952c8bc67345e54cf84cdb62c0f89",
+        "path": "README.md",
+        "sha256": "1fcf3765daa698080597d27701d7ba4c7485c000be9d96f990b61c47bb2bb4a0",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Paul Erdős, Some problems on finite and infinite graphs (1987). Printed p. 224, Question 4, the sentence beginning “It seems more likely,” finite-family clause with chromatic number four.",
+        "prior_credit": "Paul Erdős posed the finite-family question. Erdős, Hajnal, and Shelah proved eventual containment of odd cycles, which gives a common subgraph of chromatic number three for each finite family. Lambie-Hanson proved that even a single graph of chromatic number the first uncountable cardinal can require arbitrarily large finite witnesses of chromatic number four."
+      },
+      "reading": {
+        "en": {
+          "statement": "Must there exist a simple graph $H$ with $\\chi(H)=4$ such that, for each $i=1,\\dots,n$, $G_i$ contains a subgraph isomorphic to $H$? For each $i$, the copy is specified by an independently chosen injective map $f_i\\colon V(H)\\to V(G_i)$ that sends every edge of $H$ to an edge of $G_i$.",
+          "title": "A common four-chromatic subgraph for finite graph families (Erdős Problem 62)",
+          "value": "The formal statement fixes the exact chromatic numbers and requires the same graph to admit a separate subgraph copy in each member of the finite family. This makes both a common-subgraph theorem and a finite-family counterexample verifiable."
+        },
+        "zh": {
+          "statement": "是否必定存在一个简单图 $H$，其色数满足 $\\chi(H)=4$，且对每个 $i=1,\\dots,n$，$G_i$ 都含有一个与 $H$ 同构的子图？对每个 $i$，可以独立选取一个单射 $f_i\\colon V(H)\\to V(G_i)$，把 $H$ 的每条边映到 $G_i$ 的一条边。",
+          "title": "有限图族是否必有公共四色子图（Erdős 问题 62）",
+          "value": "形式化明确了输入图与见证图的确切色数，并要求同一个见证图在有限图族的每个成员中各有一个副本，从而可以验证公共子图定理或有限图族反例。"
+        }
+      }
+    }
+  }
 }
