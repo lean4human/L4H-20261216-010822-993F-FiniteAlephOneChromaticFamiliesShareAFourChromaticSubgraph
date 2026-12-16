@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "有限列表采用自然数长度，因此包括空列表与单元素列表。n 取 2 时获得原第 4 问第一句的两图分支。",
+      "clause": "finite-family",
+      "conclusion": "任意列举得到的见证适用于原集合的每个成员。重排只会把原有的各个副本沿索引双射重新排列。",
+      "definitions": "Fin n 有恰好 n 个索引，双语稿的 1 到 n 与它由索引平移一一对应。依赖函数 V 允许每个顶点集各自定义。",
+      "dependencies": "任意有限集都可选取与 Fin n 的双射。反过来把列表取像成有限集即可，逐元素蕴含的真假在去重后保持。",
+      "hypotheses": "各宿主只需满足简单图与对应的色数条件。没有关于宿主之间的相交、同构或边关系的额外数学前提。",
+      "nonvacuity": "例如可列举顶点为 ℵ₁ 的完全图及其带一个孤立点的扩张。增加孤点保留完全子图和原有色数上界，因此两成员都合格。",
+      "quantifiers": "先对每个自然数 n 全称量化，再对 Fin n 上的顶点类型族与简单图族全称量化，故每个有限长度都参与断言。",
+      "scope_and_credit": "有限族来自 Er87 的“any finite set”一语。两图结果本身无法按共同四色数图继续迭代，因为所得图的色数低于宿主假设。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "有限色数图的有限颜色集可单射进自然数，色数为 ℵ₀ 的图也可用自然数着色。这两种宿主均被前件排除。",
+      "clause": "exact-host-chromatic-number",
+      "conclusion": "拼合上下界可得精确等式。若已知色数精确为 ℵ₁，则沿颜色集与代表类型间的等势重标得到上界染色，而任何自然数染色都会违背最小性。",
+      "definitions": "Mathlib 的 Coloring 是到颜色类型上完全图的图同态。其边条件是原图每条边两端的颜色须相异。",
+      "dependencies": "Cardinal.mk_out 识别代表类型的基数，Cardinal.mk_nat 识别自然数的基数，ℵ₁ 为 ℵ₀ 的后继使这两个界相接。",
+      "hypotheses": "存在以 ℵ₁ 为基数的颜色集上的染色，给出色数上界。自然数颜色集上不存在正常染色，排除了所有至多可数的色数。",
+      "nonvacuity": "ℵ₁ 顶点的完全图能以每个顶点自身为颜色。由于每对不同顶点相邻，任何正常染色都单射，故自然数颜色不够。",
+      "quantifiers": "同一全称索引下合取两条染色要求，每个宿主各自满足上下界。把不同宿主的两个条件拼在一起不足以满足这个前件。",
+      "scope_and_credit": "原句指定 ℵ₁ 色数。宿主可以有更多顶点，Lambie-Hanson 定理 A 的宿主即有 2 的 ℵ₁ 次方个顶点。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若为非空族找到公共见证，则将同一见证及映射限制到任意子族仍有效。在空子族上只需保留见证的色数。",
+      "clause": "one-common-witness",
+      "conclusion": "一个反例需要某个合格有限族，使每个色数恰为四的候选 H 都至少在一个成员中没有副本。挡住该候选的成员可随 H 改变。",
+      "definitions": "同一个 H 给出所有副本的抽象顶点和边型。宿主副本可以借不同的单射落在彼此无关的实际顶点上。",
+      "dependencies": "若公共 H 无限，de Bruijn–Erdős 紧致性从其不可三染抽出有限的不可三染子图。限制 H 的四染色及所有副本映射便保留同一共同见证。",
+      "hypotheses": "各宿主都满足前件后，共享见证才是所需结论。逐宿主已知存在某个四色数图，仍缺少可以用于整个族的同一边型。",
+      "nonvacuity": "两份顶点类型分离的 ℵ₁ 顶点完全图各自含 K₄。它们的顶点集可不交，共享见证仍成立。",
+      "quantifiers": "见证的顶点类型 W 和简单图 H 在宿主族固定后存在量化。副本条件的全称索引位于这两个存在量词之内。",
+      "scope_and_credit": "共同见证对应 Er87 的“common”。Lambie-Hanson 定理 2.4 可为预先指定的 H 另造一个避开其某个奇圈的宿主，这表明见证一般必须依赖给定图族。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "奇圈可用三色，因此不满足三不可染条件。五点完全图需要五色，也不满足四可染条件。",
+      "clause": "exact-witness-chromatic-number",
+      "conclusion": "四色染色给出色数至多四，三不可染排尽所有更小色数。两条同时成立便把可取色数唯一确定为四。",
+      "definitions": "Colorable k 表示存在以 Fin k 为颜色集的正常染色。对于 k 小于三的任何染色，可用 Fin k 到 Fin 3 的单射扩展颜色标签。",
+      "dependencies": "在单图情形，用紧致性取有限不可三染子图，再取删边极小的一个。删除其中任一边后可三染，并可给被删边的一个端点加第四种颜色。",
+      "hypotheses": "输入的不可数色数为寻求小色数子图提供前提。若取到一个有限不可三染的子图，它可能还要经过删边才得到恰四色数。",
+      "nonvacuity": "四点完全图可用四个不同颜色染色。任意两点相邻迫使四个颜色各异，鸽巢原理排除三色。",
+      "quantifiers": "四可染和三不可染同时约束存在量化选定的 H，因而每个宿主副本都继承同一个四色数条件。",
+      "scope_and_credit": "Er87 的“4-chromatic”给出精确色数。Erdős–Hajnal–Shelah 的长奇圈给出三色数的对应结果。Lambie-Hanson 第 4 节定理 A 将四色数见证的最小阶推到任意指定的有限界之外。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把四点路径依次映入四点完全图就是普通副本。路径端点在宿主相邻，仍可在所取子图中舍去这条额外边。",
+      "clause": "ordinary-copies",
+      "conclusion": "取映射像作顶点集，取见证边的像作边集，即得到宿主的普通子图。将该映射限制到像的陪域后形成图同构。",
+      "definitions": "SimpleGraph.IsContained 是 Nonempty (Copy H (G i))。Copy 包含一个保持邻接的图同态和该同态底层函数的单射证明。",
+      "dependencies": "反向对应也成立，普通子图同构与其顶点到宿主的包含映射合成后，仍是保边单射，因此给出 Mathlib 所要求的 Copy。",
+      "hypotheses": "对每条见证边都须验证其像是宿主边。单射又确保不同顶点保持不同，故不会把奇圈通过压缩顶点的同态误认成副本。",
+      "nonvacuity": "K₄ 映入任一含四个互邻顶点的宿主时，四个不同的像顶点与六条像边都足以满足副本条件。",
+      "quantifiers": "IsContained 位于逐宿主全称量词下面，因此每个索引都有自己的副本存在证明，映射的陪域随 V i 改变。",
+      "scope_and_credit": "普通子图符合 Er87 的包含用语。Erdős–Hajnal–Shelah 的奇圈结论也允许在所取圈的顶点之间舍去宿主中额外的弦。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "把 n 从零改成一后，逐宿主包含义务就出现了。此时任意选定 K₄ 需要宿主中确有四个互邻顶点。",
+      "clause": "empty-family",
+      "conclusion": "恒等颜色赋值为 K₄ 给出四染色。由于正常染色在其顶点上必为单射，Fin 4 无法单射到 Fin 3，故精确需要四种颜色。",
+      "definitions": "可取 W 为 Fin 4，H 为其上的完全简单图。边连接所有不同顶点，正好体现稿件中的 K₄。",
+      "dependencies": "空索引的消去原则处理逐宿主条件。完全图的邻接定义与有限集合的鸽巢原理完成剩余色数验证。",
+      "hypotheses": "没有宿主索引可提供前件的反例，所以关于 ℵ₁ 染色与自然数不可染色的全称合取式自动成立。",
+      "nonvacuity": "空族的前件为真，见证仍须满足四可染与三不可染。选空图不能满足后者，因为空图总有到 Fin 3 的染色。",
+      "quantifiers": "令 n 为零后，输入和包含条件中的所有全称索引均属于 Fin 0，见证图的存在量词仍在结论中。",
+      "scope_and_credit": "允许零成员是对 Er87 有限集合措辞的自然展开。因 K₄ 已经处理空族，即使从非空有限族起读，也可得到同一待解断言。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1ffbe6fc47e6a35ddb8a0df2abda59f2cb3c960a15069d91bd161a530a235bc",
+  "repository": "lean4human/L4H-20261216-010822-993F-FiniteAlephOneChromaticFamiliesShareAFourChromaticSubgraph",
+  "reviewer_operation": "site-review-SuYIcZ7LCnxwlvInThdzPhsiKoFdHI0eFRVZhPMgUtc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "查阅 Er87 印刷第 224 页第 4 问原页，目标是“It seems more likely”句中的有限集合与公共四色数子图。该句的三项实质要求都落实到目标，分别是任意有限族、每个宿主恰为 ℵ₁ 色数、一个恰为四色数的图在各宿主中有副本。重复成员只重复要求，空族以 K₄ 满足剩余结论。对普通子图，保边单射沿像传递边集即可给出同构副本。双语题面均表达这些条件。Lambie-Hanson arXiv v2 的定理 A 的证明在第 4 节（第 6–8 页），只给见证阶数的下界，量词允许为每个有限界另选宿主。Erdős–Hajnal–Shelah 第 4 节定理 3 给出公共三色数子图的依据。",
+  "source_digest": "3d9593280d42768d853c8525732553c8b4e8e99d8f010efa2d0d93d0afe163c2",
+  "target_id": "proposition"
+}
