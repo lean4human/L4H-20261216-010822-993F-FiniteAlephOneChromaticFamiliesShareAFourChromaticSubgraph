@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge 0$ be an integer and let $G_1,\\dots,G_n$ be simple graphs.",
+      "id": "finite-family",
+      "lean_fragment": "∀ (n : ℕ) (V : Fin n → Type) (G : ∀ i, SimpleGraph (V i)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that, for every $i$, $\\chi(G_i)=\\aleph_1$.",
+      "id": "exact-host-chromatic-number",
+      "lean_fragment": "(∀ i, Nonempty ((G i).Coloring (Cardinal.aleph 1 : Cardinal.{0}).out) ∧\n      ¬ Nonempty ((G i).Coloring ℕ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Must there exist a simple graph $H$ with $\\chi(H)=4$ such that, for each $i=1,\\dots,n$, $G_i$ contains a subgraph isomorphic to $H$?",
+      "id": "one-common-witness",
+      "lean_fragment": "∃ (W : Type) (H : SimpleGraph W),\n      H.Colorable 4 ∧ ¬ H.Colorable 3 ∧ ∀ i, SimpleGraph.IsContained H (G i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "其色数满足 $\\chi(H)=4$",
+      "id": "exact-witness-chromatic-number",
+      "lean_fragment": "H.Colorable 4 ∧ ¬ H.Colorable 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $i$, the copy is specified by an independently chosen injective map $f_i\\colon V(H)\\to V(G_i)$ that sends every edge of $H$ to an edge of $G_i$.",
+      "id": "ordinary-copies",
+      "lean_fragment": "∀ i, SimpleGraph.IsContained H (G i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "当 $n=0$ 时，无需满足任何子图包含条件，完全图 $K_4$ 即为见证。",
+      "id": "empty-family",
+      "lean_fragment": "∀ (n : ℕ) (V : Fin n → Type) (G : ∀ i, SimpleGraph (V i)),\n    (∀ i, Nonempty ((G i).Coloring (Cardinal.aleph 1 : Cardinal.{0}).out) ∧\n      ¬ Nonempty ((G i).Coloring ℕ)) →\n    ∃ (W : Type) (H : SimpleGraph W),\n      H.Colorable 4 ∧ ¬ H.Colorable 3 ∧ ∀ i, SimpleGraph.IsContained H (G i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-107a99c36ee328a0e43828c4b9e1e6337f20bc6c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement records the exact host and witness chromatic numbers and places the choice of one witness before the requirement of a separate edge-preserving injection into each host. A proof would establish a uniform assertion over finite families, and a disproof would exhibit a finite family without a shared witness.",
+      "credit": "Paul Erdős posed the finite-family question in 1987. Erdős, Hajnal, and Shelah proved that every uncountably chromatic graph contains all sufficiently long odd cycles. Choosing one odd length beyond every threshold gives a common three-chromatic subgraph for a finite family. In Section 4 of arXiv version 2, Chris Lambie-Hanson proves Theorem A, which lets one force every four-chromatic subgraph of a suitable host to exceed any prescribed finite size. Theorem 2.4 in that paper credits Erdős and Hajnal for the Specker graphs that can exclude a prescribed witness via one of its odd cycles.",
+      "motivation": "A graph of chromatic number aleph one has subgraphs that need four colors. Erdős asked whether finitely many such graphs must share the same four-chromatic pattern, with a copy in each one.",
+      "statement": "Must there exist a simple graph $H$ with $\\chi(H)=4$ such that, for each $i=1,\\dots,n$, $G_i$ contains a subgraph isomorphic to $H$? For each $i$, the copy is specified by an independently chosen injective map $f_i\\colon V(H)\\to V(G_i)$ that sends every edge of $H$ to an edge of $G_i$.",
+      "title": "A common four-chromatic subgraph for finite graph families (Erdős Problem 62)"
+    },
+    "zh": {
+      "contribution": "形式化将宿主与见证的色数固定为精确值，先选一个公共见证，再对每个宿主分别要求一个保边单射。证明将适用于全部有限图族。否证则须给出没有共同见证的有限图族。",
+      "credit": "保罗·埃尔德什于 1987 年提出有限图族问题。埃尔德什、豪伊瑙尔和谢拉证明，不可数色数图含有所有充分长的奇圈。选择一个超过有限族各成员阈值的奇数长度，就得到公共三色数子图。克里斯·兰比-汉森在 arXiv 第 2 版第 4 节证明定理 A，构造的宿主可使一切四色数子图超过任意预设的有限大小。他在定理 2.4 中将 Specker 图的相关结论归于埃尔德什和豪伊瑙尔。避开指定见证中的一个奇圈即可排除该见证。",
+      "motivation": "色数为阿列夫一的图含有色数恰为四的子图。埃尔德什问，给定有限个这样的图，能否找到同一个四色数图，在每个宿主中各取一个副本？",
+      "statement": "是否必定存在一个简单图 $H$，其色数满足 $\\chi(H)=4$，且对每个 $i=1,\\dots,n$，$G_i$ 都含有一个与 $H$ 同构的子图？对每个 $i$，可以独立选取一个单射 $f_i\\colon V(H)\\to V(G_i)$，把 $H$ 的每条边映到 $G_i$ 的一条边。",
+      "title": "有限图族是否必有公共四色子图（Erdős 问题 62）"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-010822-993F-FiniteAlephOneChromaticFamiliesShareAFourChromaticSubgraph",
+  "review_scope": {
+    "boundary_cases": "空族以 K₄ 见证，因两个逐宿主条件在 Fin 0 上都真空成立。单图情形可由紧致性取有限非三可染子图，再逐边删至色数恰为四。有限性属于族。若公共见证本身无限，仍可由紧致性抽取有限的非三可染子图，沿用四色染色与各副本映射。",
+    "correspondence": {
+      "conclusion": "存在一个简单图，能用四种颜色染色且无法用三种颜色染色，并能分别保边地单射进全部宿主。",
+      "correspondence": "有限集可枚举为 Fin n，重复项不改变公共副本的存在性。先量化宿主族，再选同一个见证，最后分别要求各个副本，与原句的公共子图条件一致。",
+      "definitions": "正常染色使相邻顶点颜色各异。普通子图副本由保边单射描述。其像的边集由见证图的边映出，宿主在像顶点间的额外边可以舍去。",
+      "hypotheses": "对每个索引，存在以基数 ℵ₁ 的类型为颜色集的染色，且不存在以自然数为颜色集的染色。ℵ₁ 是可数无限基数的后继，因此两条件合取等价于精确色数 ℵ₁。",
+      "reviewer": "site-review-SuYIcZ7LCnxwlvInThdzPhsiKoFdHI0eFRVZhPMgUtc",
+      "scope": "所审分支的宿主族大小任意有限，宿主的阶数不由色数固定。原句的括号另问可数色数见证。两图情形是本分支在 n 取 2 时的特例。",
+      "source_statement": "Er87 第 224 页第 4 问以“It seems more likely”开头的句子，问任意有限个色数为 ℵ₁ 的图是否有公共四色数子图。稿件将该句的四色数分支写成独立问题。"
+    },
+    "dependencies": "Lean 对照依赖固定 Mathlib 中的 Coloring、Colorable、Cardinal.mk_out 与 Copy。后者的 Nonempty 是 IsContained。有限见证的抽取用 de Bruijn–Erdős 紧致性作数学对照。奇圈定理和定理 A 提供文献背景。",
+    "domains": "索引是自然数长度的 Fin n，宿主顶点类型依索引变化。宿主及见证顶点类型均写为 Lean 的 Type（宇宙 0），与固定 FormalConjectures 对照声明一致。该声明可以承载无限图。",
+    "nonvacuity": "任意正长度均可取各成员为 ℵ₁ 顶点的完全图，每个成员的任意正常染色都是单射，故输入条件可满足。这一族也含有 K₄ 的公共副本。",
+    "preparer": "site-publication-107a99c36ee328a0e43828c4b9e1e6337f20bc6c",
+    "reviewer": "site-review-SuYIcZ7LCnxwlvInThdzPhsiKoFdHI0eFRVZhPMgUtc",
+    "source_sha256": "3d9593280d42768d853c8525732553c8b4e8e99d8f010efa2d0d93d0afe163c2",
+    "target_digest": "07b8f08327569edae5c91c5c55e3a5117560bb41d192c213c70f240667be766d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Paul Erdős, Some problems on finite and infinite graphs (1987). Printed p. 224, Question 4, the sentence beginning “It seems more likely,” finite-family clause with chromatic number four.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the finite-family question. Erdős, Hajnal, and Shelah proved eventual containment of odd cycles, which gives a common subgraph of chromatic number three for each finite family. Lambie-Hanson proved that even a single graph of chromatic number the first uncountable cardinal can require arbitrarily large finite witnesses of chromatic number four.",
+    "revision": "107a99c36ee328a0e43828c4b9e1e6337f20bc6c",
+    "sha256": "3d9593280d42768d853c8525732553c8b4e8e99d8f010efa2d0d93d0afe163c2"
+  },
+  "source_digest": "3d9593280d42768d853c8525732553c8b4e8e99d8f010efa2d0d93d0afe163c2",
+  "sources": {
+    "README.md": {
+      "sha256": "3d9593280d42768d853c8525732553c8b4e8e99d8f010efa2d0d93d0afe163c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-!\nPaul Erdős, *Some problems on finite and infinite graphs*, Contemporary Mathematics 65\n(1987), printed p. 224, Question 4.\n\n“It seems more likely that any finite set of ℵ₁-chromatic graphs have a common\n4-chromatic (ℵ₀-chromatic?) subgraph.”\n\nThis proposition takes the four-chromatic branch for finite families. `IsContained`\nallows a separate injective adjacency-preserving map into each member of the family.\n-/\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (V : Fin n → Type) (G : ∀ i, SimpleGraph (V i)),\n    (∀ i, Nonempty ((G i).Coloring (Cardinal.aleph 1 : Cardinal.{0}).out) ∧\n      ¬ Nonempty ((G i).Coloring ℕ)) →\n    ∃ (W : Type) (H : SimpleGraph W),\n      H.Colorable 4 ∧ ¬ H.Colorable 3 ∧ ∀ i, SimpleGraph.IsContained H (G i)\n",
+    "state": "preparing",
+    "target_digest": "07b8f08327569edae5c91c5c55e3a5117560bb41d192c213c70f240667be766d"
+  },
+  "target_id": "proposition"
+}
